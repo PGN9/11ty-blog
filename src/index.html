@@ -1,7 +1,7 @@
 ---
 layout: layouts/home.html
 title: Home
-description: "My personal web space"
+description: "Notes, journals and vocab lists I want to keep."
 ---
 
 <h1><span class="highlight">Hello.</span></h1>
@@ -9,10 +9,13 @@ description: "My personal web space"
 
 <div class="home-panel">
   <div class="mycard aboutwebsite">
-    <h2>Welcome to my <span class="highlight">internet space</span></h2>
+    <h2>This is where I <span class="highlight">keep things</span></h2>
     <br />
 
-    <p>A place for my memory archives.</p>
+    <p>
+      Study notes, vocab lists, journals, and whatever else I don't want to
+      forget.
+    </p>
   </div>
 
   <div class="mycard aboutme">
@@ -25,15 +28,14 @@ description: "My personal web space"
       rotation-per-second="30deg"
     >
     </model-viewer>
-    <p>Artist.</p>
-    <p>Software Developer.</p>
+    <p>I write code and I draw.</p>
     <br />
 
-    <p>Likes:</p>
+    <p>Things I like:</p>
     <ul>
-      <li>My Friends</li>
-      <li>Cuteness</li>
-      <li>Learning new things</li>
+      <li>my friends</li>
+      <li>cute things</li>
+      <li>learning new stuff</li>
     </ul>
   </div>
 
@@ -45,11 +47,11 @@ description: "My personal web space"
   </div>
 
   <div class="mycard">
-    <h2>Status</h2>
+    <h2>Statuses</h2>
     {% for status in statuses %}
     <br />
     <p><span class="highlight">{{status.text}}</span></p>
-    <p>Updated @ {{status.updatedAt}}</p>
+    <p>since {{ status.updatedAt | formatDate }}</p>
 
     {% endfor %}
   </div>
