@@ -1,22 +1,7 @@
-# If you’d like to deploy this project to GitHub pages:
-#
-# 1. Remove the .sample file extension from this file so it ends with `.yml`
-#				e.g. `gh-pages.yml`
-#
-# 2. Go to your repository’s Settings on GitHub and find the GitHub Pages subsection.
-#				Under the Build and Deployment on the GitHub Pages settings, find the Source
-#				option and select “GitHub Actions”
-#
-# 3. In your project’s package.json, make sure the `build-ghpages` script has
-#				the `--pathprefix=` parameter set to your repository name.
-#				e.g.  "build-ghpages": "npx @11ty/eleventy --pathprefix=/YOUR_REPO_NAME/",
-#
-#				Exception: When using a Custom domain (example.com) with GitHub Pages, deploying
-#				to `example.com/` instead of `*.github.io/YOUR_REPO_NAME/` make sure to
-#				remove the `--pathprefix` parameter entirely.
-#				e.g.  "build-ghpages": "npx @11ty/eleventy",
-#
-# 4. Commit this new `gh-pages.yml` file and push it upstream to GitHub
+# Builds the site and deploys it to GitHub Pages on every push to main.
+# Needs: repo Settings > Pages > Source = "GitHub Actions".
+# build-ghpages adds --pathprefix=/11ty-blog/ (the repo name).
+# If you ever use a custom domain, remove --pathprefix from that script.
 
 name: Deploy to GitHub Pages
 
@@ -24,12 +9,13 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch: # "Run workflow" button in the Actions tab
 
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}
     steps:
@@ -39,24 +25,12 @@ jobs:
         uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # 6.3.0
         with:
           node-version: "22"
-
-      - name: Cache npm
-        uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # 5.0.3
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package.json') }}
-
-      - name: Cache Eleventy .cache
-        uses: actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306 # 5.0.3
-        with:
-          path: ./.cache
-          key: ${{ runner.os }}-eleventy-fetch-cache
+          cache: npm # caches ~/.npm, keyed on package-lock.json
 
       - run: npm ci
       - run: npm run build-ghpages
 
       - name: Upload static files as artifact
-        id: deployment
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # 4.0.0
         with:
           path: _site/
