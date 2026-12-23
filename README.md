@@ -10,11 +10,42 @@ references:
 
 notes to self
 
-TODO
+run
 
-- Refactor into js short code / nunjucks macros
-  - Tag
-  - Reorganize CSS
+- `npm start` local, `npm run build` build
+- push to main = deploy (gh action, with `/11ty-blog/` prefix)
+
+structure
+
+```
+.eleventy.js          filters, collections
+src/
+  blog/posts/*.md     posts
+  blog/tag.html       one page per tag
+  _data/              json data (statuses, timeline)
+  _includes/
+    layouts/          base.html = shell, others extend it
+    components/       njk macros, one per file
+  css/
+    global.css        colors, nav, footer
+    components/       one css per macro, same name
+```
+
+new component
+
+- `components/Foo.njk` macro + `css/components/foo.css`
+- link the css in each layout that uses it (no @import between css files)
+
+remember
+
+- links always `{{ "/path/" | url }}` or they break on gh pages
+- macros only see what you pass in
+- tag url only defined in `tagUrl` filter
+- `type: sticky-note` in front matter for vocab posts
+
+---
+
+TODO
 
 - Implement
   - Timeline
