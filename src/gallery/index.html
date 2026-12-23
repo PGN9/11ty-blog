@@ -1,7 +1,16 @@
 ---
-layout: layouts/default.html
+layout: layouts/gallery.html
 title: Gallery
 description: "My personal gallery space"
 ---
 
-<img src="{{ "/assets/images/1.JPG" | url }}" alt="" />
+<div class="gallery">
+  {% for photo in gallery %}
+  <figure class="frame">
+    {% galleryImage photo.file, photo.caption %}
+    {% if photo.caption %}
+    <figcaption class="frame__caption">{{ photo.caption }}</figcaption>
+    {% endif %}
+  </figure>
+  {% endfor %}
+</div>

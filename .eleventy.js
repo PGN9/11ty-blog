@@ -1,6 +1,33 @@
+const path = require("node:path");
+const { default: Image, generateHTML } = require("@11ty/eleventy-img");
+
 const collectionApi = (module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets/");
   eleventyConfig.addPassthroughCopy("src/css/");
+
+  // {% galleryImage "1.JPG", "caption" %}
+  // takes an original from src/gallery/photos/, makes small/medium/large
+  // webp + jpeg copies in _site/img/, and outputs a <picture> tag.
+  // the browser picks the smallest size that looks sharp.
+  eleventyConfig.addAsyncShortcode("galleryImage", async function (file, alt) {
+    const url = eleventyConfig.getFilter("url");
+
+    const metadata = await Image(`src/gallery/photos/${file}`, {
+      widths: [400, 800, 1600], // never upscales past the original
+      formats: ["webp", "jpeg"],
+      outputDir: path.join(eleventyConfig.directories.output, "img"),
+      urlPath: url("/img/"), // adds /11ty-blog/ on the deploy build
+    });
+
+    return generateHTML(metadata, {
+      alt,
+      class: "frame__img",
+      loading: "lazy",
+      decoding: "async",
+      // how wide the image shows: full width on phones, ~one column otherwise
+      sizes: "(max-width: 600px) 90vw, 400px",
+    });
+  });
 
   eleventyConfig.addFilter("formatDate", function (date) {
     return new Date(date).toLocaleDateString("en-CA", {

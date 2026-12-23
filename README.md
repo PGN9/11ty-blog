@@ -36,6 +36,12 @@ new component
 - `components/Foo.njk` macro + `css/components/foo.css`
 - link the css in each layout that uses it (no @import between css files)
 
+new gallery photo
+
+- original into `src/gallery/photos/` (any size, not deployed)
+- add `{ "file", "caption" }` to `_data/gallery.json`
+- `galleryImage` shortcode resizes it into `_site/img/`
+
 remember
 
 - links always `{{ "/path/" | url }}` or they break on gh pages

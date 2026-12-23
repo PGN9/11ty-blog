@@ -1,0 +1,86 @@
+/*
+  grid: as many columns as fit, each at least 240px wide.
+  align-items: start keeps each frame its own height (photo ratio)
+  instead of stretching to the tallest one in the row.
+  (not css `columns`: it splits content between columns and cut the tape in half)
+*/
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  align-items: start;
+  gap: 2.25rem 2rem;
+  padding: 1.5rem 1rem;
+}
+
+/* polaroid style frame */
+.frame {
+  position: relative;
+
+  margin: 0;
+  padding: 0.7rem 0.7rem 1.6rem; /* thicker bottom, like a polaroid */
+
+  background: var(--background-color);
+  border: 1px solid var(--shadow-color);
+  border-radius: 2px;
+  box-shadow:
+    2px 3px 0 rgba(0, 0, 0, 0.06),
+    5px 7px 14px rgba(0, 0, 0, 0.1);
+
+  transform: rotate(-1deg);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.frame:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.frame:nth-child(3n) {
+  transform: rotate(-0.4deg);
+}
+
+.frame:hover {
+  transform: translateY(-4px) rotate(0deg);
+  box-shadow:
+    3px 5px 0 rgba(0, 0, 0, 0.06),
+    7px 10px 18px rgba(0, 0, 0, 0.14);
+}
+
+/* tape on top, same as the sticky notes */
+.frame::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+
+  width: 64px;
+  height: 18px;
+
+  background: var(--highlight-color);
+  opacity: 0.7;
+
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+/* <picture> is inline by default, which leaves a small gap under the image */
+.frame picture {
+  display: block;
+}
+
+/* scaled, not cropped: full frame width, height follows the photo's ratio */
+.frame__img {
+  width: 100%;
+  height: auto;
+
+  border: 1px solid var(--shadow-color);
+}
+
+.frame__caption {
+  padding-top: 0.8rem;
+  margin-bottom: -0.6rem;
+
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--primary-color);
+}
