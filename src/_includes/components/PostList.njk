@@ -1,9 +1,9 @@
-{% macro PostList(posts) %}
-  <div class="post-list">
-    {% from "components/PostBar.njk" import PostBar %}
+{% from "components/PostBar.njk" import PostBar %}
 
+{% macro PostList(posts) %}
+  <ul class="post-list">
     {% for post in posts %}
       {{ PostBar(post) }}
     {% endfor %}
-  </div>
+  </ul>
 {% endmacro %}

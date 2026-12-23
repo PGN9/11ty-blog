@@ -1,25 +1,23 @@
 {% from "components/Tag.njk" import Tag %}
 
 {% macro PostBar(post) %}
-  <div class="mycard">
-    <li class="post-bar">
-      <div class="post-bar__main">
+  <li class="mycard post-bar">
+    <div class="post-bar__main">
 
-        <a class="post-bar__title" href="{{ post.url | url }}">
-          {{ post.data.title }}
-        </a>
+      <a class="post-bar__title" href="{{ post.url | url }}">
+        {{ post.data.title }}
+      </a>
 
-        <time class="post-bar__date">
-          {{ post.data.date | formatDate }}
-        </time>
+      <time class="post-bar__date">
+        {{ post.data.date | formatDate }}
+      </time>
 
-        <div class="post-bar__tags">
-          {% for tag in post.data.tags %}
-            {{ Tag(tag, small = true) }}
-          {% endfor %}
-        </div>
-
+      <div class="post-bar__tags">
+        {% for tag in post.data.tags %}
+          {{ Tag(tag, small = true) }}
+        {% endfor %}
       </div>
-    </li>
-  </div>
+
+    </div>
+  </li>
 {% endmacro %}

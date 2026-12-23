@@ -14,7 +14,7 @@
   {% if type == "sticky-note" %}
   <div class="sticky-notes">{{ content | safe }}</div>
   {% else %}
-  <article class="markdown">{{ content | safe }}</article>
+  <div class="markdown">{{ content | safe }}</div>
   {% endif %}
 </article>
 {% endblock %}

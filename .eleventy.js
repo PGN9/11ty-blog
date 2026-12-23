@@ -1,5 +1,3 @@
-const { HtmlBasePlugin } = require("@11ty/eleventy");
-
 const Card = require("./src/_includes/components/Card");
 // const PostBar = require("./src/_includes/components/PostBar");
 
@@ -15,6 +13,9 @@ const collectionApi = (module.exports = function (eleventyConfig) {
       year: "numeric",
       month: "short",
       day: "numeric",
+      // front matter dates are UTC midnight; without this, local time
+      // (e.g. Calgary, UTC-7) shows the day before
+      timeZone: "UTC",
     });
   });
 
@@ -22,7 +23,8 @@ const collectionApi = (module.exports = function (eleventyConfig) {
   // Used by the Tag macro (links) and blog/tag.html (permalink).
   eleventyConfig.addFilter("tagUrl", function (tag) {
     const slugify = eleventyConfig.getFilter("slugify");
-    return `/blog/tag/${slugify(tag)}/`;
+    // slugify turns Chinese/Japanese into "" -> keep the tag text instead
+    return `/blog/tag/${slugify(tag) || tag}/`;
   });
 
   eleventyConfig.addCollection("posts", function (collectionApi) {
