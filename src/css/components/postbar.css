@@ -1,3 +1,5 @@
+@import url("./tag.css");
+
 .post-list {
   display: flex;
   flex-direction: column;
@@ -34,24 +36,9 @@
 }
 
 .post-bar__tags {
-  color: var(--hyperlink-color);
   display: flex;
+  align-items: center;
   margin-left: auto;
   flex-wrap: wrap;
   gap: 0.4rem;
-}
-
-.post-bar__tag {
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-
-  font-size: 0.75rem;
-  text-decoration: none;
-
-  background: var(--tag-background);
-  color: var(--tag-color);
-}
-
-.post-bar__tag:hover {
-  text-decoration: underline;
 }

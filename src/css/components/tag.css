@@ -1,0 +1,86 @@
+/* A single tag (see _includes/components/Tag.njk). */
+.content a.tag {
+  display: inline-block;
+  height: 24px;
+  line-height: 24px;
+  position: relative;
+
+  margin: 0 16px 8px 0;
+  padding: 0 10px 0 12px;
+
+  background: var(--shadow-color);
+  color: var(--secondary-color);
+
+  opacity: 90%;
+
+  border-top-right-radius: 3px;
+  border-bottom-right-radius: 3px;
+
+  box-shadow: 0 0px 3px var(--secondary-color);
+
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.content a.tag::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -12px;
+
+  width: 0;
+  height: 0;
+
+  border-style: solid;
+  border-width: 12px 12px 12px 0;
+  border-color: transparent var(--shadow-color) transparent transparent;
+}
+
+.content a.tag::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 1px;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+  background: var(--background-color);
+
+  box-shadow: 0px 0px 2px var(--text-color);
+}
+
+.content a.tag:hover,
+.content a.tag--active {
+  color: var(--text-color);
+  background: var(--background-color);
+}
+
+.content a.tag:hover::before,
+.content a.tag--active::before {
+  border-right-color: var(--background-color);
+}
+
+/* Compact size, used inside post bars */
+.content a.tag--small {
+  height: 20px;
+  line-height: 20px;
+
+  margin: 0 0 0 10px;
+  padding: 0 8px 0 10px;
+
+  font-size: 0.75rem;
+}
+
+.content a.tag--small::before {
+  left: -10px;
+  border-width: 10px 10px 10px 0;
+}
+
+.content a.tag--small::after {
+  top: 8px;
+  left: 0;
+  width: 4px;
+  height: 4px;
+}

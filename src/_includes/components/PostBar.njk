@@ -1,3 +1,5 @@
+{% from "components/Tag.njk" import Tag %}
+
 {% macro PostBar(post) %}
   <div class="mycard">
     <li class="post-bar">
@@ -13,12 +15,7 @@
 
         <div class="post-bar__tags">
           {% for tag in post.data.tags %}
-            <a
-              class="post-bar__tag"
-              href="{{ ('/blog/tag/' + (tag | slugify) + '/') | url }}"
-            >
-              {{ tag }}
-            </a>
+            {{ Tag(tag, small = true) }}
           {% endfor %}
         </div>
 

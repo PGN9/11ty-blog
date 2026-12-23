@@ -1,14 +1,9 @@
+{% from "components/Tag.njk" import Tag %}
+
 {% macro TagList(tags, currentUrl) %}
   <div class="tag-list">
     {% for tagName in tags %}
-      {% set tagUrl = '/blog/tag/' + (tagName | slugify) + '/' %}
-
-      <a
-        class="tag{% if currentUrl == tagUrl %} tag--active{% endif %}"
-        href="{{ tagUrl | url }}"
-      >
-        {{ tagName }}
-      </a>
+      {{ Tag(tagName, active = (currentUrl == (tagName | tagUrl))) }}
     {% endfor %}
   </div>
 {% endmacro %}

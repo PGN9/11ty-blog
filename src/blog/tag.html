@@ -5,13 +5,11 @@ pagination:
   alias: tag
 
 layout: layouts/blog.html
-permalink: /blog/tag/{{ tag | slugify }}/
+permalink: "{{ tag | tagUrl }}"
 eleventyComputed:
   title: "Posts tagged with {{ tag }}"
   description: "Posts tagged with {{ tag }}"
 ---
 
-<div class="post-list">
-  {% from "components/PostBar.njk" import PostBar %} {% for post in
-  collections[tag] %} {{PostBar(post)}} {% endfor %}
-</div>
+{% from "components/PostList.njk" import PostList %}
+{{ PostList(collections[tag]) }}

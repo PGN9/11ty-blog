@@ -1,0 +1,15 @@
+{#
+  Tag: one tag link, styled as a paper tag.
+
+  name    the tag text, e.g. "Journal"
+  active  true to highlight it (the tag page you are on)
+  small   true for the compact size used inside post bars
+#}
+{% macro Tag(name, active = false, small = false) %}
+  <a
+    class="tag{% if active %} tag--active{% endif %}{% if small %} tag--small{% endif %}"
+    href="{{ name | tagUrl | url }}"
+  >
+    {{ name }}
+  </a>
+{% endmacro %}

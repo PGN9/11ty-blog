@@ -18,6 +18,13 @@ const collectionApi = (module.exports = function (eleventyConfig) {
     });
   });
 
+  // Single source of truth for tag page URLs.
+  // Used by the Tag macro (links) and blog/tag.html (permalink).
+  eleventyConfig.addFilter("tagUrl", function (tag) {
+    const slugify = eleventyConfig.getFilter("slugify");
+    return `/blog/tag/${slugify(tag)}/`;
+  });
+
   eleventyConfig.addCollection("posts", function (collectionApi) {
     return collectionApi
       .getFilteredByGlob("src/blog/posts/**/*.md")
