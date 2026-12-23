@@ -156,12 +156,68 @@ footer {
   box-shadow: 0 8px 25px var(--shadow-color);
 }
 
-footer p {
-  margin: 1.5rem 4rem;
+/* footer contact: centered title + a row of chip links */
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 1.25rem 1rem;
+}
+
+.contact__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* dotted border chips, same feel as .mycard */
+.contact__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  padding: 0.4rem 1rem;
+
+  color: var(--primary-color);
+  border: 0.15rem dotted var(--shadow-color);
+  border-radius: 999px;
+
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.contact__link:visited {
+  color: var(--primary-color);
+}
+
+.contact__link:hover {
+  color: var(--text-color);
+  background-color: var(--highlight-color);
+  transform: translateY(-2px);
+}
+
+.contact__icon {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .lace {
-  height: 70px;
+  height: 24px; /* the pattern itself is ~21px tall */
   background: transparent;
 
   background-image:
@@ -212,7 +268,8 @@ footer p {
 /* Mobile Responsive Enhancements */
 @media (max-width: 768px) {
   header,
-  main {
+  main,
+  footer {
     width: 95%;
   }
 
