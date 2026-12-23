@@ -77,16 +77,12 @@ header {
   padding: 0 0.5rem;
 }
 
-.nav .nav__link {
-  color: var(--primary-color);
-}
-
 .nav__link {
   display: block;
 
   padding: 0.8rem 1.4rem;
 
-  color: var(--secondary-color);
+  color: var(--primary-color);
   text-decoration: none;
   font-size: 1.25rem;
   font-weight: bold;
@@ -269,12 +265,14 @@ footer p {
   box-shadow: 0 0 5px var(--highlight-color);
 }
 
-a {
+/* :where() gives these rules zero specificity, so any component class
+   (.tag, .nav__link, ...) overrides them without needing extra selectors. */
+:where(a) {
   font-weight: bold;
   color: var(--hyperlink-color);
   text-decoration: none;
 }
-a:visited {
+:where(a:visited) {
   color: var(--hyperlink-color-visited);
 }
 

@@ -1,5 +1,3 @@
-@import url("./tag.css");
-
 .post-list {
   display: flex;
   flex-direction: column;

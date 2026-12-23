@@ -1,5 +1,7 @@
 {% extends "layouts/base.html" %} {% block head %}
-<link rel="stylesheet" href={{"/css/blog.css" | url}} />
+<link rel="stylesheet" href={{"/css/components/tag.css" | url}} />
+<link rel="stylesheet" href={{"/css/components/taglist.css" | url}} />
+<link rel="stylesheet" href={{"/css/components/postbar.css" | url}} />
 {% endblock %} {% block content %}
 
 {% from "components/TagList.njk" import TagList %}

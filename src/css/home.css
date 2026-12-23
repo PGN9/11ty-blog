@@ -1,5 +1,3 @@
-@import url("./components/postbar.css");
-
 .home-panel {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
