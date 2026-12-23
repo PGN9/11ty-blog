@@ -1,12 +1,6 @@
-const Card = require("./src/_includes/components/Card");
-// const PostBar = require("./src/_includes/components/PostBar");
-
 const collectionApi = (module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets/");
   eleventyConfig.addPassthroughCopy("src/css/");
-
-  eleventyConfig.addShortcode("Card", Card);
-  // eleventyConfig.addShortcode("PostBar", PostBar);
 
   eleventyConfig.addFilter("formatDate", function (date) {
     return new Date(date).toLocaleDateString("en-CA", {
